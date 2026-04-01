@@ -5,7 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
-import springboot.ss14.dto.Response.ApiResponse;
+import springboot.ss14.dto.response.ApiResponse;
 
 import java.util.HashMap;
 import java.util.Map;

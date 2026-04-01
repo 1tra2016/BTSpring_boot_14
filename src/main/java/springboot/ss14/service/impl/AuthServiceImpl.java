@@ -6,7 +6,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import springboot.ss14.dto.Response.JwtResponse;
+import springboot.ss14.dto.response.JwtResponse;
 import springboot.ss14.entity.Role;
 import springboot.ss14.entity.RoleName;
 import springboot.ss14.entity.User;

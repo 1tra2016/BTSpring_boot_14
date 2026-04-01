@@ -1,4 +1,4 @@
-package springboot.ss14.dto.Response;
+package springboot.ss14.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

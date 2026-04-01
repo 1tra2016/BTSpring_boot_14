@@ -3,7 +3,7 @@ package springboot.ss14.controller;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import springboot.ss14.dto.user.RegisterRequest;
-import springboot.ss14.dto.Response.JwtResponse;
+import springboot.ss14.dto.response.JwtResponse;
 import springboot.ss14.service.IAuthService;
 
 @RestController

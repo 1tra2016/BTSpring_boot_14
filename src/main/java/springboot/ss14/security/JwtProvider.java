@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 
 import java.security.Key;
 import java.util.Date;
-
 @Component
 public class JwtProvider {
 
@@ -18,8 +17,15 @@ public class JwtProvider {
     @Value("${jwt.expiration}")
     private int jwtExpiration;
 
-    Key key = Keys.secretKeyFor(SignatureAlgorithm.HS512);
+    private Key key;
 
+    // 🔥 init key từ secret
+    @PostConstruct
+    public void init() {
+        key = Keys.hmacShaKeyFor(jwtSecret.getBytes());
+    }
+
+    // ✅ generate token
     public String generateToken(String username, String role) {
         return Jwts.builder()
                 .setSubject(username)
@@ -30,40 +36,26 @@ public class JwtProvider {
                 .compact();
     }
 
-    // Tạo token
-//    public String generateToken(String username, String role) {
-//        return Jwts.builder()
-//                .setSubject(username) // sub
-//                .claim("role", role)  // custom claim
-//                .setIssuedAt(new Date()) // iat
-//                .setExpiration(new Date(System.currentTimeMillis() + jwtExpiration)) // exp
-//                .signWith(SignatureAlgorithm.HS512, jwtSecret)
-//                .compact();
-//    }
-
-    // Lấy username từ token
+    // ✅ get username
     public String getUsernameFromToken(String token) {
-        return Jwts.parser()
-                .setSigningKey(jwtSecret)
+        return Jwts.parserBuilder()
+                .setSigningKey(key)
+                .build()
                 .parseClaimsJws(token)
                 .getBody()
                 .getSubject();
     }
 
-    // Validate token
+    // ✅ validate token
     public boolean validateToken(String token) {
         try {
-            Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(token);
+            Jwts.parserBuilder()
+                    .setSigningKey(key)
+                    .build()
+                    .parseClaimsJws(token);
             return true;
         } catch (JwtException | IllegalArgumentException e) {
             return false;
         }
     }
-
-//    @PostConstruct
-//    public void init() {
-//        key = Keys.hmacShaKeyFor(jwtSecret.getBytes());
-//    }
-
-
 }

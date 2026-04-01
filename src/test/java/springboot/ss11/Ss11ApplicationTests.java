@@ -1,10 +1,10 @@
-package springboot.ss11;
+package springboot.ss14;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class Ss11ApplicationTests {
+class Ss14ApplicationTests {
 
 	@Test
 	void contextLoads() {

@@ -1,7 +1,6 @@
-package springboot.ss14.security;
+package springboot.ss14.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,6 +18,8 @@ import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import springboot.ss14.security.JwtAuthenticationFilter;
+import springboot.ss14.security.JwtProvider;
 
 @Configuration
 @EnableWebSecurity
